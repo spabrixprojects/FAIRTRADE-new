@@ -18,7 +18,7 @@ const services = [
     title: "Substation Construction",
     description:
       "Specialized engineering and construction of Kahramaa primary and standard 11 kV substations.",
-    image: "/images/substation_construction.jpg",
+    image: "/images/substation_construction.jpeg",
     alt: "Kahramaa Substation Construction Qatar",
     icon: Zap,
   },

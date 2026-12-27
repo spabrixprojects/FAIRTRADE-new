@@ -16,7 +16,7 @@ const projects = [
     title: "Substation Construction",
     description:
       "Kahramaa primary and standard substations including 11 KV substation projects.",
-    image: "/images/substation_construction.jpg",
+    image: "/images/substation_construction.jpeg",
     alt: "Kahramaa primary and standard substation construction",
   },
   {
