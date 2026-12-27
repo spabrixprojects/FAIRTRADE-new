@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -51,7 +53,11 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center space-x-9">
             <a
               href="/"
-              className="text-[15px] font-semibold text-[#0072ea] hover:text-blue-700 transition-colors"
+              className={`text-[15px] font-semibold transition-colors ${
+                pathname === "/"
+                  ? "text-[#0072ea] hover:text-blue-700"
+                  : "text-[#1e293b] hover:text-[#0072ea]"
+              }`}
             >
               Home
             </a>
@@ -68,6 +74,17 @@ export default function Navbar() {
               className="text-[15px] font-semibold text-[#1e293b] hover:text-[#0072ea] transition-colors"
             >
               Projects
+            </a>
+
+            <a
+              href="/careers"
+              className={`text-[15px] font-semibold transition-colors ${
+                pathname === "/careers"
+                  ? "text-[#0072ea] hover:text-blue-700"
+                  : "text-[#1e293b] hover:text-[#0072ea]"
+              }`}
+            >
+              Careers
             </a>
 
             <a
@@ -166,10 +183,14 @@ export default function Navbar() {
                   <a
                     href="/"
                     onClick={closeMenu}
-                    className="flex items-center justify-between px-4 py-3 rounded-2xl bg-blue-50 text-[#0072ea] font-semibold transition-colors"
+                    className={`flex items-center justify-between px-4 py-3 rounded-2xl font-semibold transition-colors ${
+                      pathname === "/"
+                        ? "bg-blue-50 text-[#0072ea]"
+                        : "text-slate-700 hover:bg-slate-50 hover:text-[#0072ea]"
+                    }`}
                   >
                     Home
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className={`w-4 h-4 ${pathname === "/" ? "" : "text-slate-400"}`} />
                   </a>
 
                   <a
@@ -188,6 +209,19 @@ export default function Navbar() {
                   >
                     Projects
                     <ArrowRight className="w-4 h-4 text-slate-400" />
+                  </a>
+
+                  <a
+                    href="/careers"
+                    onClick={closeMenu}
+                    className={`flex items-center justify-between px-4 py-3 rounded-2xl font-semibold transition-colors ${
+                      pathname === "/careers"
+                        ? "bg-blue-50 text-[#0072ea]"
+                        : "text-slate-700 hover:bg-slate-50 hover:text-[#0072ea]"
+                    }`}
+                  >
+                    Careers
+                    <ArrowRight className={`w-4 h-4 ${pathname === "/careers" ? "" : "text-slate-400"}`} />
                   </a>
 
                   <a
